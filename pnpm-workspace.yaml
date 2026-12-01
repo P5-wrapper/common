@@ -1,7 +1,9 @@
+engineStrict: true
 autoInstallPeers: true
 dedupePeerDependents: true
 strictPeerDependencies: true
 minimumReleaseAgeStrict: true
+minimumReleaseAge: 1440
 
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  esbuild: true

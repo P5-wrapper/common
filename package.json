@@ -3,9 +3,9 @@
   "description": "Common types and utilities for use across p5 wrapper libraries.",
   "version": "0.1.1",
   "type": "module",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=24.20.0"
+    "node": ">=26.0.0"
   },
   "homepage": "https://github.com/P5-wrapper/common",
   "license": "MIT",

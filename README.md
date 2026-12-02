@@ -69,7 +69,7 @@ updater on props change, and remove on unmount.
 ```
 ./                         # repository root
 ├── .agents/               # agent configuration (DotAgents protocol)
-├── .github/               # CI, CD, CodeQL workflows and the setup action
+├── .github/               # CI, CD, CodeQL, Pullfrog workflows and the setup action
 ├── config/                # Vite library build and Vitest configuration
 ├── src/                   # contracts, utils, constants, and the public barrel
 ├── tests/                 # Vitest tests mirroring src/

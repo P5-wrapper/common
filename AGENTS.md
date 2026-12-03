@@ -199,8 +199,8 @@ minimal per-job permissions, except `pullfrog.yml`, which declares
   anything in `/tmp` that you did not create yourself
 - Do not modify GitHub Actions workflows or the composite setup action without
   explicit permission. Propose CI fixes and wait for approval
-- Never publish to `npm` locally: `npm` publishing requires the `NPM_TOKEN`
-  secret and runs only in CD on push to `main`
+- Never publish to `npm` locally. Publishing runs only in CD on push to `main`
+  via OIDC trusted publishing
 - Never rename, remove, or change the signature of anything exported from
   `src/main.ts` without an explicit versioning discussion. Exports are a semver
   contract and a breaking change here ripples across every sibling package

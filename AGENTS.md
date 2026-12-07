@@ -101,7 +101,10 @@ uses `Vite` and `tsc`.
   `actions/checkout@v7`, never `actions/checkout@v7.0.1`). This matches the
   major-floor preference for toolchain ranges in `package.json`. `Dependabot`
   ignores semver-major updates and moves minor and patch versions, so exact pins
-  are unnecessary and only create drift between repositories
+  are unnecessary and only create drift between repositories. The one exception
+  is actions that publish no moving major tag (currently
+  `lucassabreu/comment-coverage-clover`), which take an exact pin that
+  `Dependabot` moves within the major
 - `Biome` configuration: `biome.json` at the repository root sets 2-space
   indentation, double quotes, semicolons always, `proseWrap: "always"` (Markdown
   prose hard-wrapped at 80 columns), imports organised by the `assist`

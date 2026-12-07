@@ -1,10 +1,10 @@
 # @p5-wrapper/common
 
-Common types and utilities for use across p5 wrapper libraries.
+Common types and utilities for use across `p5` wrapper libraries.
 
 This package is the **source of truth** for the shared contracts and `p5`
 instance lifecycle utilities used by every wrapper library in the
-[P5-wrapper](https://github.com/P5-wrapper) organisation.
+[p5-wrapper](https://github.com/p5-wrapper) organisation.
 
 ## Features
 
@@ -90,14 +90,14 @@ updater on props change, and remove on unmount.
 
 | Command              | Description                                    |
 | -------------------- | ---------------------------------------------- |
-| `pnpm format`        | Format all files with `Biome`                  |
+| `pnpm format`        | Format and lint-fix all files with `Biome`     |
 | `pnpm lint`          | Check formatting and lint with `Biome`         |
 | `pnpm test`          | Run the `Vitest` suite                         |
 | `pnpm test:coverage` | Run tests with coverage                        |
 | `pnpm test:watch`    | Watch mode                                     |
 | `pnpm build:library` | Type check and build the `npm` library         |
 | `pnpm build`         | Clean, type check, and build the `npm` library |
-| `pnpm integrate`     | lint, test, and build in one command           |
+| `pnpm integrate`     | `lint`, `test`, and `build` in one command     |
 
 The usual flow is to edit, run `pnpm format`, and check with `pnpm lint`. Run
 `pnpm integrate` as the final check at the end of a changeset, before opening a
@@ -116,26 +116,30 @@ pnpm integrate
 
 Pull requests are reviewed against the
 [pull request template](.github/PULL_REQUEST_TEMPLATE.md) and must keep the
-public API in `src/main.ts` backwards compatible, because a breaking change here
-ripples across every sibling package. Commits follow the
+public API in `src/main.ts` backwards compatible. Commits follow the
 [conventional commit](https://www.conventionalcommits.org) style (`feat:`,
 `fix:`, `chore:`, etc.). Emoji prefixes are only used by automated pull
 requests.
 
-The `typescript` version is pinned in [`package.json`](package.json). Please do
-not bump past the pinned major or widen the pin in pull requests. The next major
-(Go-based) is not yet feature compatible with the JavaScript-based API that the
-build toolchain builds on, and we wait for full feature parity before migrating.
+The `typescript` dependency pin in [`package.json`](package.json) is deliberate.
+The next major (Go-based) is not yet feature compatible with the
+JavaScript-based current API that the build toolchain builds on. Please do not
+bump past the pinned major or widen the pin in pull requests. We wait for full
+feature parity before migrating to the next major, no half measures.
 
 ### AI-assisted contributions
 
 Contributions developed with the assistance of an AI agent are welcome, but you,
 the developer, are always the ultimately responsible individual for your
 contributions. AI agents cannot author or certify them. When AI assistance is
-used, commit with `--signoff` (`git commit -s`) so that you certify the
-[Developer Certificate of Origin](https://developercertificate.org/) yourself,
-optionally credit the agent with an `Assisted-by: LLM` trailer, and ensure all
-work adheres to the [MIT licence](LICENSE).
+used:
+
+- Commit with `--signoff` (`git commit -s`) so that you certify the
+  [Developer Certificate of Origin](https://developercertificate.org/) for the
+  work yourself
+- Optionally credit the agent with an `Assisted-by: LLM` trailer in the commit
+  message
+- Ensure all work adheres to the [MIT licence](LICENSE)
 
 ## Documentation
 
@@ -145,4 +149,4 @@ Agent-facing docs for this repo live in [`AGENTS.md`](AGENTS.md) and
 
 ## Licence
 
-This package is licensed under the [MIT](./LICENSE) licence.
+This repository is licensed under the [MIT licence](./LICENSE).

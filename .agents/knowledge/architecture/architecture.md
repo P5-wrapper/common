@@ -11,18 +11,18 @@ tags: architecture, contracts, framework-agnostic, layering, p5
 
 ## Framework agnosticism
 
-This library exists so that every P5-wrapper implementation (React, Next, custom
-elements, Angular, Vue, Stencil, Svelte, or anything else) shares one set of
-contracts and lifecycle utilities. The rules that protect this:
+This library exists so that every P5-wrapper implementation (`React`, `Next`,
+custom elements, `Angular`, `Vue`, `Stencil`, `Svelte`, or anything else) shares
+one set of contracts and lifecycle utilities. The rules that protect this:
 
 - **No framework imports, ever.** Nothing in `src/`, `tests/`, `config/`, or the
-  dependency list may import or depend on React, Vue, Angular, Stencil, Svelte,
-  Next.js, or any other UI framework. Violating this breaks the entire
-  organisation, not just this package
+  dependency list may import or depend on `React`, `Vue`, `Angular`, `Stencil`,
+  `Svelte`, `Next.js`, or any other UI framework. Violating this breaks the
+  entire organisation, not just this package
 - **`OutputNode` is the only renderer-bound concept.** The
   `P5CanvasProps<Props, OutputNode>` contract leaves rendering to the host:
-  React binds `ReactNode`, Vue binds `VNode`, Angular binds its embedded view
-  node types, and so on. Do not add new contract members tied to a specific
+  `React` binds `ReactNode`, `Vue` binds `VNode`, `Angular` binds its embedded
+  view node types, and so on. Do not add new contract members tied to a specific
   renderer. Parameterise them through `OutputNode` or keep them structural
 - **Input props are universal.** The wrapper-owned inputs (`sketch`, `updater`,
   `fallback`, `loading`, `error`, `children`) must never differ across

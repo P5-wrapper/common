@@ -86,14 +86,22 @@ uses `Vite` and `tsc`.
   (`src/main.ts`) imports both and nothing else does
 - Package management: `pnpm` is the package manager, with the exact version
   pinned in the `packageManager` field of `package.json`. How a contributor
-  installs pnpm locally is their own affair. The `pnpm-lock.yaml` lockfile is
-  committed and must never be deleted or regenerated casually. Run
-  `pnpm install` after dependency changes
+  installs `pnpm` locally is their own affair. The `Node.js` engine range is
+  declared in the `engines` field of `package.json`. The `pnpm-lock.yaml`
+  lockfile is committed and must never be deleted or regenerated casually. Run
+  `pnpm install` after dependency changes and commit the resulting lockfile diff
 - Supply chain: `pnpm-workspace.yaml` enforces `strictPeerDependencies`,
-  `minimumReleaseAgeStrict`, and a minimal `onlyBuiltDependencies` allowlist
-  (`esbuild` only). Do not add `postinstall`-executing packages to the allowlist
-  or widen these settings without explicit permission
-
+  `minimumReleaseAgeStrict`, and a minimal `allowBuilds` allowlist (`esbuild`
+  only). Do not add `postinstall`-executing packages to the allowlist or widen
+  these settings without explicit permission. Do not add exclusions under
+  `minimumReleaseAgeExclude` at all without express permission from the user,
+  with the reasoning given for approval. The goal is to avoid such exclusions
+  entirely to keep the supply-chain attack surface down
+- GitHub Actions references use major tags only (for example
+  `actions/checkout@v7`, never `actions/checkout@v7.0.1`). This matches the
+  major-floor preference for toolchain ranges in `package.json`. `Dependabot`
+  ignores semver-major updates and moves minor and patch versions, so exact pins
+  are unnecessary and only create drift between repositories
 - `Biome` configuration: `biome.json` at the repository root sets 2-space
   indentation, double quotes, semicolons always, `proseWrap: "always"` (Markdown
   prose hard-wrapped at 80 columns), imports organised by the `assist`
@@ -109,16 +117,16 @@ uses `Vite` and `tsc`.
   `@contracts/*`) are declared in both `tsconfig.json` and
   `config/vite/common.ts` and must be kept in sync when changed
 - Use `import { type Foo }` inline type imports. Avoid `as` casts in library
-  code. The two existing `@ts-expect-error` suppressions (in
-  `src/utils/createP5CanvasInstance.ts` and
+  code. `@ts-expect-error` / `@ts-ignore` suppressions are permitted only with a
+  `@see` reference to the upstream issue or pull request that justifies them.
+  The two existing suppressions (in `src/utils/createP5CanvasInstance.ts` and
   `tests/utils/removeP5CanvasInstance.test.ts`) document a known `p5` upstream
   type inference issue (p5.js#7863). Do not remove them without verifying
-  against the referenced `p5` pull request. Any new suppression must carry a
-  `@see` reference
-- Do not add comments to source files: The code should be self-documenting. The
-  exceptions are the suppression comments above and JSDoc on exported contracts
-  where a URL reference adds value. This rule does not apply to this file,
-  `README.md`, workflow files, or config files with existing comments
+  against the referenced `p5` pull request
+- Do not add comments to source files. The code should be self-documenting. This
+  rule does not apply to this file, `README.md`, workflow files, or config files
+  with existing comments. The exceptions are the suppression comments above and
+  JSDoc on exported contracts where a URL reference adds value
 - Tests are written before or alongside the implementation. Every utility in
   `src/utils/` has a matching test file in `tests/utils/` and every constant in
   `src/constants/` has one in `tests/constants/`. Keep the 1:1 mapping. Test
@@ -159,7 +167,9 @@ uses `Vite` and `tsc`.
   go and take ownership of every file you touch. If formatting or linting fixes
   issues in files you did not originally author, do not revert those fixes. CI
   would break again. Accept responsibility for the state of the codebase after
-  your changes
+  your changes. When the `packageManager` field, the `engines` field, or the
+  `devEngines` field in `package.json` moves, the environment examples in
+  `.github/ISSUE_TEMPLATE.md` move with them in the same change
 
 ## CI/CD and releases
 
@@ -180,27 +190,30 @@ minimal per-job permissions, except `pullfrog.yml`, which declares
 - Present a detailed plan and obtain explicit approval before making project
   changes
 - Never run any git operation that alters history or state without explicit
-  per-occasion permission, including `git add`, `git commit`, `git push`,
-  `git reset`, `git rebase`, `git merge`, `git checkout` when it discards
-  changes, `git restore`, `git stash`, `git cherry-pick`, `git revert`,
-  `git tag`, and `git branch -D`. Never use `git clean`,
-  `git checkout -- <file>`, `git reset --hard`, force-push, or modify protected
-  branches (`main`). Never rewrite published history. Read-only git commands
-  (`git status`, `git diff`, `git log`, `git show`, `git branch --show-current`,
-  `git ls-files`) are always permitted
+  per-occasion permission from the user. Prior approval does not carry forward.
+  This includes `git add`, `git commit`, `git push`, `git reset`, `git rebase`,
+  `git merge`, `git checkout` when it discards changes, `git restore`,
+  `git stash`, `git cherry-pick`, `git revert`, `git tag`, and `git branch -D`.
+  Never use `git clean`, `git checkout -- <file>`, `git reset --hard`, or any
+  other command that discards uncommitted work. Never force-push, rewrite
+  published history, amend published commits, skip hooks, or modify protected
+  branches (`main`). Read-only git commands (`git status`, `git diff`,
+  `git log`, `git show`, `git branch --show-current`, `git ls-files`) are always
+  permitted
 - Do not delete files, remove code, or make destructive changes without explicit
   permission. Investigate before overwriting
-- Never operate outside the project root unless explicitly instructed to. This
-  applies to reading, writing, creating, and deleting files as well as to any
-  command whose effects land outside the root. Destructive actions outside the
-  project root are forbidden in all circumstances. The one exception is scratch
-  work in `/tmp`, and only when asked for. Anything created there is still
-  subject to the non-destructive rules, so do not delete, overwrite, or modify
-  anything in `/tmp` that you did not create yourself
+- Never operate outside the project root unless explicitly instructed to, and
+  this applies to reading, writing, creating, and deleting files as well as to
+  any command whose effects land outside the root. Destructive actions outside
+  the project root are forbidden in all circumstances. The one exception is
+  scratch work in `/tmp`, and only when asked for. Anything created there is
+  still subject to the non-destructive rules, so do not delete, overwrite, or
+  modify anything in `/tmp` that you did not create yourself
 - Do not modify GitHub Actions workflows or the composite setup action without
   explicit permission. Propose CI fixes and wait for approval
 - Never publish to `npm` locally. Publishing runs only in CD on push to `main`
-  via OIDC trusted publishing
+  via OIDC trusted publishing. The demo, if any, deploys to GitHub Pages only
+  from CD on push to `main`
 - Never rename, remove, or change the signature of anything exported from
   `src/main.ts` without an explicit versioning discussion. Exports are a semver
   contract and a breaking change here ripples across every sibling package
@@ -212,7 +225,8 @@ minimal per-job permissions, except `pullfrog.yml`, which declares
 - Never disable or skip tests, lint rules, or type checks to make a change pass.
   Fix the code, not the gate
 - If you encounter a pre-existing issue that affects CI, CD, or published
-  package consumers, you must fix it. Do not ignore or defer it
+  package consumers, you must fix it. Do not ignore or defer it regardless of
+  whether your own changes introduced it
 
 ## Pointers
 

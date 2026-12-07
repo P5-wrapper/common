@@ -1,6 +1,6 @@
 # @p5-wrapper/common
 
-Common types and utilities for use across p5 wrapper libraries.
+Common types and utilities for use across `p5` wrapper libraries.
 
 This package is the **source of truth** for the shared contracts and `p5`
 instance lifecycle utilities used by every wrapper library in the

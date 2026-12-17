@@ -1,10 +1,12 @@
 ---
-kind: note
-id: architecture
-title: Framework-agnostic layering and code philosophy
 context: search-only
+createdAt: 1795841685
+id: architecture
+kind: note
 summary: The rules that keep this package framework agnostic, plus its contract, utility, and constant layering.
 tags: architecture, contracts, framework-agnostic, layering, p5
+title: Framework-agnostic layering and code philosophy
+updatedAt: 1797508800
 ---
 
 # Framework-agnostic layering and code philosophy - @p5-wrapper/common

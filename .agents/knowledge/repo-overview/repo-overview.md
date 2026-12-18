@@ -1,10 +1,12 @@
 ---
-kind: note
-id: repo-overview
-title: Repo overview - @p5-wrapper/common
 context: auto
+createdAt: 1795841685
+id: repo-overview
+kind: note
 summary: How the common package repository is organised, its contract and utility layering, and its build pipeline.
 tags: overview, shared, contracts, utilities, p5, library
+title: Repo overview - @p5-wrapper/common
+updatedAt: 1797508800
 ---
 
 # Repo overview - @p5-wrapper/common

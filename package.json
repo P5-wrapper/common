@@ -3,7 +3,7 @@
   "description": "Common types and utilities for use across p5 wrapper libraries.",
   "version": "0.1.1",
   "type": "module",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=26.0.0"
   },
@@ -78,17 +78,17 @@
     "p5": ">= 2.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@microsoft/api-extractor": "^7.60.1",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@biomejs/biome": "2.6.11",
+    "@microsoft/api-extractor": "^7.61.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "happy-dom": "^21.0.4",
     "p5": "2.4.0",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "typescript": "6.0.3",
-    "vite": "^8.3.6",
+    "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "vitest-canvas-mock": "^1.2.0"
   }
 }
